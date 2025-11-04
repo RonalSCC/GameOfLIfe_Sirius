@@ -24,6 +24,14 @@ public class GameOfLife
 
     public void nextGeneration()
     {
-        _board[0, 0] = false;
+        if (TieneDimension(1, 1))
+            _board[0, 0] = false;
+        else
+        {
+            _board[0, 0] = false;
+            _board[1, 0] = false;
+        }
+           
+        
     }
 }

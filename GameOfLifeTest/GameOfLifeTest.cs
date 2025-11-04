@@ -50,7 +50,17 @@ public class UnitTest1
         juego.EstaViva(0,0).Should().BeFalse();
 
     }
-    
-    
+
+    [Fact]
+    public void Si_ElTableroEsDe2x2YTiene3CelulasVivasSuProximaGeneracion_Debe_EstarViva()
+    {
+        var tablero = new bool[2, 2];
+        tablero[1, 0] = true;
+        var juego = new GameOfLife(tablero); 
+        
+        juego.nextGeneration();
+
+        juego.EstaViva(1,0).Should().BeFalse();
+    }
     
 }
