@@ -19,7 +19,7 @@ public class GameOfLife
 
     public bool EstaViva(int fila, int columna)
     {
-        if (fila <= _board.Length || columna <= _board.Length)
+        if ((fila >= 0 && fila <= _board.Length) && columna <= _board.Length)
             return _board[fila, columna];
         return false;
     }
