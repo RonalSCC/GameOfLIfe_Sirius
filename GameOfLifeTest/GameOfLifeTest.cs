@@ -8,23 +8,35 @@ public class UnitTest1
     [Fact]
     public void Si_InicializoUnTablero2x2_Debe_TenerUnaDimension2X2()
     {
-        var tablero = new Tablero(new bool[2,2]);
+        var tablero = new GameOfLife(new bool[2,2]);
 
         tablero.TieneDimension(2,2).Should().BeTrue();
 
     }
+
+    [Fact]
+    public void Si_InicializoUnTableroDe2x2_NoDebe_TenerUnaDimensionDe3x3()
+    {
+        var tablero = new GameOfLife(new bool[2, 2]);
+
+        tablero.TieneDimension(3, 3).Should().BeFalse();
+    }
 }
 
-public class Tablero
+public class GameOfLife
 {
-    public Tablero(bool[,] dimension)
+    private const int _dimensionFilas = 0;
+    private const int _dimensionColumnas = 1;
+    private bool[,] _board ;
+    
+    public GameOfLife(bool[,] board)
     {
-        
+        _board = board;
     }
 
     public bool TieneDimension(int fila, int columna)
     {
-        return true;
+        return _board.GetLength(_dimensionFilas) == fila && _board.GetLength(_dimensionColumnas) == columna;
     }
 
 
