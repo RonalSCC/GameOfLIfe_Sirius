@@ -28,7 +28,7 @@ public class UnitTest1
 
         juego.EstaViva(0, 0).Should().BeFalse();
     }
-    
+
     [Fact]
     public void Si_ElTableroDe1X1ConCelulasVivas_Debe_RetornarQueEstaViva()
     {
@@ -47,8 +47,18 @@ public class UnitTest1
 
         juego.nextGeneration();
 
-        juego.EstaViva(0,0).Should().BeFalse();
+        juego.EstaViva(0, 0).Should().BeFalse();
+    }
 
+    [Fact]
+    public void Si_TableroEsDe1x1YValidoCelulaeEnPosicion22_Debe_EstarMuerta()
+    {
+        var tablero = new bool[1, 1];
+        var juego = new GameOfLife(tablero);
+
+        juego.nextGeneration();
+
+        juego.EstaViva(2, 2).Should().BeFalse();
     }
 
     [Fact]
@@ -56,11 +66,10 @@ public class UnitTest1
     {
         var tablero = new bool[2, 2];
         tablero[1, 0] = true;
-        var juego = new GameOfLife(tablero); 
-        
+        var juego = new GameOfLife(tablero);
+
         juego.nextGeneration();
 
-        juego.EstaViva(1,0).Should().BeFalse();
+        juego.EstaViva(1, 0).Should().BeFalse();
     }
-    
 }

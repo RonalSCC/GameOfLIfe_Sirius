@@ -19,7 +19,9 @@ public class GameOfLife
 
     public bool EstaViva(int fila, int columna)
     {
-        return _board[fila,columna];
+        if (fila <= _board.Length || columna <= _board.Length)
+            return _board[fila, columna];
+        return false;
     }
 
     public void nextGeneration()
@@ -31,7 +33,5 @@ public class GameOfLife
             _board[0, 0] = false;
             _board[1, 0] = false;
         }
-           
-        
     }
 }
