@@ -21,4 +21,9 @@ public class GameOfLife
     {
         return _board[fila,columna];
     }
+
+    public void nextGeneration()
+    {
+        _board[0, 0] = false;
+    }
 }

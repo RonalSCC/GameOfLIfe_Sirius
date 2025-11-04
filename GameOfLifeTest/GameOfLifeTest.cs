@@ -37,6 +37,20 @@ public class UnitTest1
         var juego = new GameOfLife(tablero);
         juego.EstaViva(0, 0).Should().BeTrue();
     }
+
+    [Fact]
+    public void Si_ElTableroEs1X1YLaCelulaEstaVivaEnSuProximaGeneracion_Debe_EstarMuerta()
+    {
+        var tablero = new bool[1, 1];
+        tablero[0, 0] = true;
+        var juego = new GameOfLife(tablero);
+
+        juego.nextGeneration();
+
+        juego.EstaViva(0,0).Should().BeFalse();
+
+    }
+    
     
     
 }

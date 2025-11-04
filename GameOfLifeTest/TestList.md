@@ -1,7 +1,7 @@
 ﻿# Tests
 
-- [ ] Conocer el estado de una cèlula.
-- [ ] Definir estado inicial del juego.
+- [x] Definir estado inicial del juego.
+- [x] Conocer el estado de una cèlula.
 - [ ] Cualquier célula viva con menos de dos vecinas vivas muere.
 - [ ] Cualquier célula viva con dos o tres vecinas vivas pasa a la siguiente generación.
 - [ ] Cualquier célula viva con más de tres vecinas vivas muere.
