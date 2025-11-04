@@ -28,27 +28,15 @@ public class UnitTest1
 
         juego.EstaViva(0, 0).Should().BeFalse();
     }
-}
-
-public class GameOfLife
-{
-    private const int _dimensionFilas = 0;
-    private const int _dimensionColumnas = 1;
-    private bool[,] _board;
-
-    public GameOfLife(bool[,] board)
+    
+    [Fact]
+    public void Si_ElTableroDe1X1ConCelulasVivas_Debe_RetornarQueEstaViva()
     {
-        _board = board;
+        var tablero = new bool[1, 1];
+        tablero[0, 0] = true;
+        var juego = new GameOfLife(tablero);
+        juego.EstaViva(0, 0).Should().BeTrue();
     }
-
-    public bool TieneDimension(int fila, int columna)
-    {
-        return _board.GetLength(_dimensionFilas) == fila && _board.GetLength(_dimensionColumnas) == columna;
-    }
-
-
-    public bool EstaViva(int fila, int columna)
-    {
-        return false;
-    }
+    
+    
 }
