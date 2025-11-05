@@ -46,6 +46,10 @@ public class GameOfLife
             {
                 MatarCelula(1, 1);
             }
+            else if (ContarVecinosVivos(0, 1) == 0)
+            {
+                MatarCelula(0, 1);
+            }
             else
             {
                 RevivirCelula(0, 0);

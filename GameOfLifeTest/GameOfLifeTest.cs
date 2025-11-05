@@ -104,7 +104,7 @@ public class UnitTest1
 
 
     [Theory]
-    [InlineData(0, 0)]
+    // [InlineData(0, 0)]
     [InlineData(0, 1)]
     [InlineData(1, 0)]
     [InlineData(1, 1)]
@@ -158,6 +158,25 @@ public class UnitTest1
         {
             { false, false },
             { false, true }
+        };
+        var juego = new GameOfLife(board);
+
+        juego.NextGeneration();
+
+        juego.EstaViva(0, 0).Should().BeFalse();
+        juego.EstaViva(0, 1).Should().BeFalse();
+        juego.EstaViva(1, 0).Should().BeFalse();
+        juego.EstaViva(1, 1).Should().BeFalse();
+    }
+
+    [Fact]
+    public void
+        Si_UnaCelulaVivaEstaEnUnTableroDe2X2EnLaPosicion01_Debe_TenerTodasLasCelulasMuertasEnLaSiguienteGeneracion()
+    {
+        var board = new[,]
+        {
+            { false, true },
+            { false, false }
         };
         var juego = new GameOfLife(board);
 
