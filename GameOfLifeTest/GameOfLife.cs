@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.Design;
+using AwesomeAssertions.Execution;
 
 namespace GameOfLifeTest;
 
@@ -41,20 +42,39 @@ public class GameOfLife
         else
         {
             if (ContarVecinosVivos(1, 0) == 0)
-                MatarCelula(1, 0);
-            else if (ContarVecinosVivos(1, 1) == 0)
-                MatarCelula(1, 1);
-            else if (ContarVecinosVivos(0, 1) == 0)
-                MatarCelula(0, 1);
-            else if (ContarVecinosVivos(0, 0) == 0)
-                MatarCelula(0, 0);
-            else
             {
-                RevivirCelula(0, 0);
-                RevivirCelula(0, 1);
-                RevivirCelula(1, 0);
-                RevivirCelula(1, 1);
+                MatarCelula(1, 0);
+                return;
             }
+
+            if (ContarVecinosVivos(1, 1) == 0)
+            {
+                MatarCelula(1, 1);
+                return;
+            }
+
+            if (ContarVecinosVivos(1, 1) == 3)
+            {
+                RevivirCelula(1, 1);
+                return;
+            }
+            
+            if (ContarVecinosVivos(0, 1) == 0)
+            {
+                MatarCelula(0, 1);
+                return;
+            }
+
+            if (ContarVecinosVivos(0, 0) == 0)
+            {
+                MatarCelula(0, 0);
+                return;
+            }
+
+            RevivirCelula(0, 0);
+            RevivirCelula(0, 1);
+            RevivirCelula(1, 0);
+            RevivirCelula(1, 1);
         }
     }
 
@@ -73,9 +93,17 @@ public class GameOfLife
             cantidadVecinosVivos++;
         if (EstaVecinoVivoaAbajo(fila, columna))
             cantidadVecinosVivos++;
+        if (EstaVecinoVivoEnDiagonalInferiorDerecha(fila, columna))
+            cantidadVecinosVivos++;
 
         return cantidadVecinosVivos;
     }
+
+    private bool EstaVecinoVivoEnDiagonalInferiorDerecha(int fila, int columna)
+    {
+        return EstaViva(fila + 1, columna + 1);
+    }
+
 
     private bool EstaVecinoVivoaAbajo(int fila, int columna)
     {

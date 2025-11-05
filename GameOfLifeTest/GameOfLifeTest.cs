@@ -154,5 +154,23 @@ public class UnitTest1
         juego.EstaViva(1, 0).Should().BeFalse();
         juego.EstaViva(1, 1).Should().BeFalse();
     }
+
+    [Fact]
+    public void Si_EnUnTableroDe3x3EnLaPosicion11LaCelulaEstaMuertaYTiene3CelulasVecinasVivasEnLasPosiciones12_21_22_Debe_EstarVivaEnSuSiguienteGeneracion()
+    {
+        
+        var board = new[,]
+        {
+            { false, false, false },
+            { false, false, true },
+            { false, true, true }
+        };
+        var juego = new GameOfLife(board);
+
+        juego.NextGeneration();
+
+        juego.EstaViva(1, 1).Should().BeTrue();
+
+    }
     
 }
