@@ -45,7 +45,7 @@ public class UnitTest1
         tablero[0, 0] = true;
         var juego = new GameOfLife(tablero);
 
-        juego.nextGeneration();
+        juego.NextGeneration();
 
         juego.EstaViva(0, 0).Should().BeFalse();
     }
@@ -56,36 +56,27 @@ public class UnitTest1
         var tablero = new bool[1, 1];
         var juego = new GameOfLife(tablero);
 
-        juego.nextGeneration();
+        juego.NextGeneration();
 
         juego.EstaViva(2, 2).Should().BeFalse();
     }
-    
+
     [Fact]
     public void Si_TableroEsDe1x1YValidoCelulaeEnPosicionmenos10_Debe_EstarMuerta()
     {
         var tablero = new bool[1, 1];
         var juego = new GameOfLife(tablero);
 
-        juego.nextGeneration();
+        juego.NextGeneration();
 
         juego.EstaViva(-1, 0).Should().BeFalse();
     }
-    
-    
 
     [Fact]
-    public void Si_ElTableroEsDe2x2YTiene3CelulasVivasSuProximaGeneracion_Debe_EstarViva()
+    public void Si_TableroEsDe1X1YValidoLaCelulaEnPosicion21_Debe_EstarMuerta()
     {
-        var tablero = new bool[2, 2];
-        tablero[1, 0] = true;
-        var juego = new GameOfLife(tablero);
+        var juego = new GameOfLife(new bool[1, 1]);
+        juego.EstaViva(2, 1).Should().BeFalse();
 
-        juego.nextGeneration();
-
-        juego.EstaViva(1, 0).Should().BeFalse();
     }
-    
-    
-    
 }

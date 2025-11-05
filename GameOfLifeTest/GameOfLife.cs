@@ -2,29 +2,28 @@
 
 public class GameOfLife
 {
-    private const int _dimensionFilas = 0;
-    private const int _dimensionColumnas = 1;
-    private bool[,] _board;
+    private readonly bool[,] _board;
+    private readonly int _dimensionFilas;
+    private readonly int _dimensionColumnas;
 
     public GameOfLife(bool[,] board)
     {
         _board = board;
+        _dimensionFilas = _board.GetLength(0);
+        _dimensionColumnas = _board.GetLength(1);
+        
     }
-
     public bool TieneDimension(int fila, int columna)
     {
-        return _board.GetLength(_dimensionFilas) == fila && _board.GetLength(_dimensionColumnas) == columna;
+        return _dimensionFilas == fila && _dimensionColumnas == columna;
     }
-
-
     public bool EstaViva(int fila, int columna)
     {
-        if ((fila >= 0 && fila <= _board.Length) && columna <= _board.Length)
+        if (EstaEnRangoFilas(fila) && columna <= _dimensionColumnas)
             return _board[fila, columna];
         return false;
     }
-
-    public void nextGeneration()
+    public void NextGeneration()
     {
         if (TieneDimension(1, 1))
             _board[0, 0] = false;
@@ -34,4 +33,5 @@ public class GameOfLife
             _board[1, 0] = false;
         }
     }
+    private bool EstaEnRangoFilas(int fila) => fila >= 0 && fila<= _dimensionFilas;
 }
