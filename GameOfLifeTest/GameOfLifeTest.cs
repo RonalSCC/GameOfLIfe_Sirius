@@ -77,7 +77,6 @@ public class UnitTest1
     {
         var juego = new GameOfLife(new bool[1, 1]);
         juego.EstaViva(2, 1).Should().BeFalse();
-
     }
 
     [Fact]
@@ -86,5 +85,20 @@ public class UnitTest1
         var juego = new GameOfLife(new bool[1, 1]);
 
         juego.EstaViva(0, -1).Should().BeFalse();
+    }
+
+    [Fact]
+    public void Si_UnaCelulaMuertaTieneTresVecinasVivas_Debe_EstarVivaEnlaSiguienteGeneracion()
+    {
+        var board = new[,] 
+        {
+            { true, true },
+            { false, true } 
+        };
+        var juego = new GameOfLife(board);
+        
+        juego.NextGeneration();
+
+        juego.EstaViva(1, 0).Should().BeTrue();
     }
 }

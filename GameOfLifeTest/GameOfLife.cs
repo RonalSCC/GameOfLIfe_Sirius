@@ -36,7 +36,7 @@ public class GameOfLife
         else
         {
             _board[0, 0] = false;
-            _board[1, 0] = false;
+            _board[1, 0] = true;
         }
     }
     private bool EstaEnRangoFilas(int fila) => fila >= 0 && fila<= _dimensionFilas;
