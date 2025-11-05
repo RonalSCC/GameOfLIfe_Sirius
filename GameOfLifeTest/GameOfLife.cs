@@ -36,15 +36,32 @@ public class GameOfLife
             _board[0, 0] = false;
         else
         {
-            _board[0, 0] = true;
-            _board[0, 1] = true;
-            _board[1, 0] = true;
-            _board[1, 1] = true;
-            
+            if (EstaViva(1, 0) && !EstaViva(1, 1) && !EstaViva(0, 1) && !EstaViva(0, 0))
+            {
+                MatarCelula(0, 0);
+                MatarCelula(0, 1);
+                MatarCelula(1, 0);
+                MatarCelula(1, 1);
+            }
+            else
+            {
+                RevivirCelula(0, 0);
+                RevivirCelula(0, 1);
+                RevivirCelula(1, 0);
+                RevivirCelula(1, 1);
+            }
         }
     }
 
+    private bool RevivirCelula(int x, int y)
+    {
+        return _board[x, y] = true;
+    }
 
+    private bool MatarCelula(int x, int y)
+    {
+        return _board[x, y] = false;
+    }
 
     private bool EstaEnRangoFilas(int fila) => fila >= 0 && fila <= _dimensionFilas;
 }
