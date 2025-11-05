@@ -37,44 +37,15 @@ public class GameOfLife
 
     public void NextGeneration()
     {
-        if (TieneDimension(1, 1))
-            _board[0, 0] = false;
-        else
+        for (var fila = 0; fila < _dimensionFilas; fila++)
         {
-            if (ContarVecinosVivos(1, 0) == 0)
+            for (var columna = 0; columna < _dimensionColumnas; columna++)
             {
-                MatarCelula(1, 0);
-                return;
+                if (ContarVecinosVivos(fila, columna) == 0)
+                    MatarCelula(fila, columna);
+                else if (ContarVecinosVivos(fila, columna) == 3)
+                    RevivirCelula(fila, columna);
             }
-
-            if (ContarVecinosVivos(1, 1) == 0)
-            {
-                MatarCelula(1, 1);
-                return;
-            }
-
-            if (ContarVecinosVivos(1, 1) == 3)
-            {
-                RevivirCelula(1, 1);
-                return;
-            }
-            
-            if (ContarVecinosVivos(0, 1) == 0)
-            {
-                MatarCelula(0, 1);
-                return;
-            }
-
-            if (ContarVecinosVivos(0, 0) == 0)
-            {
-                MatarCelula(0, 0);
-                return;
-            }
-
-            RevivirCelula(0, 0);
-            RevivirCelula(0, 1);
-            RevivirCelula(1, 0);
-            RevivirCelula(1, 1);
         }
     }
 
@@ -95,8 +66,15 @@ public class GameOfLife
             cantidadVecinosVivos++;
         if (EstaVecinoVivoEnDiagonalInferiorDerecha(fila, columna))
             cantidadVecinosVivos++;
+        if (EstaVecinoVivoEnDiagonalInferiorIzquierda(fila, columna))
+            cantidadVecinosVivos++;
 
         return cantidadVecinosVivos;
+    }
+
+    private bool EstaVecinoVivoEnDiagonalInferiorIzquierda(int fila, int columna)
+    {
+        return EstaViva(fila + 1, columna - 1);
     }
 
     private bool EstaVecinoVivoEnDiagonalInferiorDerecha(int fila, int columna)
