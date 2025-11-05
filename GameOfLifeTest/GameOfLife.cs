@@ -36,6 +36,8 @@ public class GameOfLife
             _board[0, 0] = false;
         else
         {
+            _board[0, 0] = true;
+            _board[0, 1] = true;
             _board[1, 0] = true;
             _board[1, 1] = true;
             
