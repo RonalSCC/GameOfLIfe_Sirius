@@ -11,12 +11,13 @@ public class GameOfLife
         _board = board;
         _dimensionFilas = _board.GetLength(0);
         _dimensionColumnas = _board.GetLength(1);
-        
     }
+
     public bool TieneDimension(int fila, int columna)
     {
         return _dimensionFilas == fila && _dimensionColumnas == columna;
     }
+
     public bool EstaViva(int fila, int columna)
     {
         if (EstaEnRangoFilas(fila) && EstaEnRangoColumnas(columna))
@@ -35,9 +36,21 @@ public class GameOfLife
             _board[0, 0] = false;
         else
         {
-            _board[0, 0] = false;
-            _board[1, 0] = true;
+            if (TieneTresVecinosVivos())
+            {
+                _board[1, 0] = true;
+            }
+            else
+            {
+                _board[0, 0] = false;
+            }
         }
     }
-    private bool EstaEnRangoFilas(int fila) => fila >= 0 && fila<= _dimensionFilas;
+
+    private bool TieneTresVecinosVivos()
+    {
+        return EstaViva(0, 0) && EstaViva(0, 1) && EstaViva(1, 1);
+    }
+
+    private bool EstaEnRangoFilas(int fila) => fila >= 0 && fila <= _dimensionFilas;
 }
