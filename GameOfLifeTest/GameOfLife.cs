@@ -50,6 +50,10 @@ public class GameOfLife
             {
                 MatarCelula(0, 1);
             }
+            else if (ContarVecinosVivos(0, 0) == 0)
+            {
+                MatarCelula(0, 0);
+            }
             else
             {
                 RevivirCelula(0, 0);
@@ -73,8 +77,15 @@ public class GameOfLife
             cantidadVecinosVivos++;
         if (EstaVecinoVivoEnDerecha(fila, columna))
             cantidadVecinosVivos++;
+        if (EstaVecinoVivoaAbajo(fila, columna))
+            cantidadVecinosVivos++;
 
         return cantidadVecinosVivos;
+    }
+
+    private bool EstaVecinoVivoaAbajo(int fila, int columna)
+    {
+        return EstaViva(fila + 1, columna);
     }
 
     private bool EstaVecinoVivoEnDerecha(int fila, int columna)
