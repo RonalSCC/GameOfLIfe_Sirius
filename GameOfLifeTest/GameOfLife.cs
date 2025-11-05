@@ -19,10 +19,16 @@ public class GameOfLife
     }
     public bool EstaViva(int fila, int columna)
     {
-        if (EstaEnRangoFilas(fila) && columna <= _dimensionColumnas)
+        if (EstaEnRangoFilas(fila) && EstaEnRangoColumnas(columna))
             return _board[fila, columna];
         return false;
     }
+
+    private bool EstaEnRangoColumnas(int columna)
+    {
+        return (columna >= 0 && columna <= _dimensionColumnas);
+    }
+
     public void NextGeneration()
     {
         if (TieneDimension(1, 1))

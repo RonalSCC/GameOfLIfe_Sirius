@@ -79,4 +79,12 @@ public class UnitTest1
         juego.EstaViva(2, 1).Should().BeFalse();
 
     }
+
+    [Fact]
+    public void Si_ElTableroEsDe1X1YValidoElEstadoDeLaCelulaEn0Menos1_Debe_EstarMuerta()
+    {
+        var juego = new GameOfLife(new bool[1, 1]);
+
+        juego.EstaViva(0, -1).Should().BeFalse();
+    }
 }
