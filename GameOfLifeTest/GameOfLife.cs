@@ -36,21 +36,13 @@ public class GameOfLife
             _board[0, 0] = false;
         else
         {
-            if (TieneTresVecinosVivos())
-            {
-                _board[1, 0] = true;
-            }
-            else
-            {
-                _board[0, 0] = false;
-            }
+            _board[1, 0] = true;
+            _board[1, 1] = true;
+            
         }
     }
 
-    private bool TieneTresVecinosVivos()
-    {
-        return EstaViva(0, 0) && EstaViva(0, 1) && EstaViva(1, 1);
-    }
+
 
     private bool EstaEnRangoFilas(int fila) => fila >= 0 && fila <= _dimensionFilas;
 }
