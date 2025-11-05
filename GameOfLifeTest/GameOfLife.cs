@@ -1,4 +1,6 @@
-﻿namespace GameOfLifeTest;
+﻿using System.ComponentModel.Design;
+
+namespace GameOfLifeTest;
 
 public class GameOfLife
 {
@@ -39,21 +41,13 @@ public class GameOfLife
         else
         {
             if (ContarVecinosVivos(1, 0) == 0)
-            {
                 MatarCelula(1, 0);
-            }
             else if (ContarVecinosVivos(1, 1) == 0)
-            {
                 MatarCelula(1, 1);
-            }
             else if (ContarVecinosVivos(0, 1) == 0)
-            {
                 MatarCelula(0, 1);
-            }
             else if (ContarVecinosVivos(0, 0) == 0)
-            {
                 MatarCelula(0, 0);
-            }
             else
             {
                 RevivirCelula(0, 0);
