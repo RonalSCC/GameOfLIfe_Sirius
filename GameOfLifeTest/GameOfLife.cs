@@ -13,15 +13,12 @@ public class GameOfLife
     public GameOfLife(bool[,] tableroActual)
     {
         _tableroActual = tableroActual;
-        _tableroSiguienteGeneracion = (bool[,])tableroActual.Clone();
         _dimensionFilas = _tableroActual.GetLength(0);
         _dimensionColumnas = _tableroActual.GetLength(1);
+        _tableroSiguienteGeneracion = new bool[_dimensionFilas,_dimensionColumnas];
     }
 
-    public bool TieneDimension(int fila, int columna)
-    {
-        return _dimensionFilas == fila && _dimensionColumnas == columna;
-    }
+    public bool TieneDimension(int fila, int columna) => _dimensionFilas == fila && _dimensionColumnas == columna;
 
     public bool EstaViva(int fila, int columna)
     {
@@ -32,10 +29,7 @@ public class GameOfLife
 
     private bool EstaEnRangoFilas(int fila) => fila >= 0 && fila < _dimensionFilas;
 
-    private bool EstaEnRangoColumnas(int columna)
-    {
-        return (columna >= 0 && columna < _dimensionColumnas);
-    }
+    private bool EstaEnRangoColumnas(int columna) => (columna >= 0 && columna < _dimensionColumnas);
 
     public void NextGeneration()
     {
@@ -44,21 +38,23 @@ public class GameOfLife
             for (int columna = 0; columna < _dimensionColumnas; columna++)
             {
                 int cantidadVecinosVivos = ContarVecinosVivos(fila, columna);
-
-                if (cantidadVecinosVivos is  0 or 1 or >3 )
+                if (DebeMorirEnSiguienteGeneracion(cantidadVecinosVivos) )
                     MatarCelula(fila, columna);
-                else if ((cantidadVecinosVivos == 3))
+                if (DebeVivirEnSiguienteGeneracion(cantidadVecinosVivos, fila, columna) )
                     RevivirCelula(fila, columna);
             }
         }
-
         SobreEscribirTablero();
     }
 
-    private void SobreEscribirTablero()
+    private static bool DebeMorirEnSiguienteGeneracion(int cantidadVecinosVivos) => cantidadVecinosVivos is  0 or 1 or >3;
+
+    private bool DebeVivirEnSiguienteGeneracion(int cantidadVecinosVivos, int fila, int columna)
     {
-        _tableroActual = (bool[,])_tableroSiguienteGeneracion.Clone();
+        return (cantidadVecinosVivos is 3 ) || cantidadVecinosVivos==2 && EstaViva(fila,columna);
     }
+
+    private void SobreEscribirTablero() => _tableroActual = (bool[,])_tableroSiguienteGeneracion.Clone();
 
     private int ContarVecinosVivos(int fila, int columna)
     {
@@ -83,49 +79,13 @@ public class GameOfLife
         return cantidadVecinosVivos;
     }
 
-    private bool EstaVecinoVivoEnDiagonalInferiorDerecha(int fila, int columna)
-    {
-        return EstaViva(fila + 1, columna + 1);
-    }
-
-
-    private bool EstaVecinoVivoaAbajo(int fila, int columna)
-    {
-        return EstaViva(fila + 1, columna);
-    }
-
-    private bool EstaVecinoVivoEnDerecha(int fila, int columna)
-    {
-        return EstaViva(fila, columna + 1);
-    }
-
-    private bool EstaVecinoVivoEnDiagonalDerechaSuperior(int fila, int columna)
-    {
-        return EstaViva(fila - 1, columna + 1);
-    }
-
-    private bool EstaVecinoVivoArriba(int fila, int columna)
-    {
-        return EstaViva(fila - 1, columna);
-    }
-
-    private bool EstaVecinoVivoEnDiagonalIzquierdaSuperior(int fila, int columna)
-    {
-        return EstaViva(fila - 1, columna - 1);
-    }
-
-    private bool EstaVecinoVivoEnIzquierda(int fila, int columna)
-    {
-        return EstaViva(fila, columna - 1);
-    }
-
-    private void RevivirCelula(int x, int y)
-    {
-        _tableroSiguienteGeneracion[x, y] = true;
-    }
-
-    private void MatarCelula(int x, int y)
-    {
-        _tableroSiguienteGeneracion[x, y] = false;
-    }
+    private bool EstaVecinoVivoEnDiagonalInferiorDerecha(int fila, int columna) => EstaViva(fila + 1, columna + 1);
+    private bool EstaVecinoVivoaAbajo(int fila, int columna) => EstaViva(fila + 1, columna);
+    private bool EstaVecinoVivoEnDerecha(int fila, int columna) => EstaViva(fila, columna + 1);
+    private bool EstaVecinoVivoEnDiagonalDerechaSuperior(int fila, int columna) => EstaViva(fila - 1, columna + 1);
+    private bool EstaVecinoVivoArriba(int fila, int columna) => EstaViva(fila - 1, columna);
+    private bool EstaVecinoVivoEnDiagonalIzquierdaSuperior(int fila, int columna) => EstaViva(fila - 1, columna - 1);
+    private bool EstaVecinoVivoEnIzquierda(int fila, int columna) => EstaViva(fila, columna - 1);
+    private void RevivirCelula(int x, int y) => _tableroSiguienteGeneracion[x, y] = true;
+    private void MatarCelula(int x, int y) => _tableroSiguienteGeneracion[x, y] = false;
 }

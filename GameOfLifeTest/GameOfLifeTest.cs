@@ -252,4 +252,32 @@ public class UnitTest1
         juego.EstaViva(2, 1).Should().BeTrue();
         
     }
+
+    [Fact]
+    public void Si_UnaCelulaEnUnTablero3X3TieneUnicamenteDosCelulasVecinasVivas_Debe_VivirEnLaSiguienteGeneracion()
+    {
+        var board = new[,]
+        {
+            { false, false, false },
+            { false, true, false },
+            { true, false, true }
+        };
+        var juego = new GameOfLife(board);
+        
+        juego.NextGeneration();
+        
+        juego.EstaViva(0, 0).Should().BeFalse();
+        juego.EstaViva(0, 1).Should().BeFalse();
+        juego.EstaViva(0, 2).Should().BeFalse();
+        
+        juego.EstaViva(1, 0).Should().BeFalse();
+        juego.EstaViva(1, 1).Should().BeTrue();
+        juego.EstaViva(1, 2).Should().BeFalse();
+        
+        juego.EstaViva(2, 0).Should().BeFalse();
+        juego.EstaViva(2, 1).Should().BeTrue();
+        juego.EstaViva(2, 2).Should().BeFalse();
+        
+        
+    }
 }
