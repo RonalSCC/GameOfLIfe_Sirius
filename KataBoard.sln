@@ -2,6 +2,8 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameOfLifeTest", "GameOfLifeTest\GameOfLifeTest.csproj", "{C7304F86-04F3-4CD3-94AA-7F9B18871602}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameOfLife.Console", "GameOfLife.Console\GameOfLife.Console.csproj", "{87589537-EDC1-4889-B165-6018D4D370D4}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +14,9 @@ Global
 		{C7304F86-04F3-4CD3-94AA-7F9B18871602}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C7304F86-04F3-4CD3-94AA-7F9B18871602}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C7304F86-04F3-4CD3-94AA-7F9B18871602}.Release|Any CPU.Build.0 = Release|Any CPU
+		{87589537-EDC1-4889-B165-6018D4D370D4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{87589537-EDC1-4889-B165-6018D4D370D4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{87589537-EDC1-4889-B165-6018D4D370D4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{87589537-EDC1-4889-B165-6018D4D370D4}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
