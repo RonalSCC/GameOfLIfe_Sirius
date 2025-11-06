@@ -3,6 +3,11 @@
 using GameOfLifeTest;
 
 
+
+
+//Oscilador();
+Glider();
+
 void Oscilador()
 {
     var board = new[,]
@@ -12,96 +17,65 @@ void Oscilador()
         { false, true, false }
     };
     var juego = new GameOfLife(board);
-    var generaciones = 8;
-    Console.Clear();
-    foreach (int generacion in Enumerable.Range(0, generaciones))
-    {
-        Console.Clear();
-        juego.NextGeneration();
-        Console.WriteLine(juego.ImprimirTablero());
-        Thread.Sleep(700);
-    }
+    Imprimir(juego);
 }
 
-Test();
-
-void Test()
+void Glider()
 {
-    var board = new[,]
+
+    // bool[,] board = new bool[10, 10]
+    // {
+    //     { false, false, false, false, false, false, false, false, false, false },
+    //     { false, false, true, false, false, false, false, true, false, false },
+    //     { false, false, false, true, false, false, true, false, false, false },
+    //     { false, true, true, true, false, false, true, true, true, false },
+    //     { false, false, false, false, false, false, false, false, false, false },
+    //     { false, false, false, false, false, false, false, false, false, false },
+    //     { false, true, true, true, false, false, true, true, true, false },
+    //     { false, false, false, true, false, false, true, false, false, false },
+    //     { false, false, true, false, false, false, false, true, false, false },
+    //     { false, false, false, false, false, false, false, false, false, false }
+    // };
+    bool[,] tablero = new bool[30,60 ];
+    var rnd = new Random();
+
+// ~25% de las celdas vivas
+    for (int f = 0; f <30; f++)
     {
-        { false, true, false },
-        { false, true, false },
-        { false, true, false }
-    };
-    var juego = new GameOfLife(board);
-    var generaciones = 8;
-   
-    Console.Clear();
-    foreach (int generacion in Enumerable.Range(0, generaciones))
+        for (int c = 0; c < 60; c++)
+        {
+            tablero[f, c] = rnd.NextDouble() < 0.25;
+        }
+    }
+
+    var juego = new GameOfLife(tablero);
+    Imprimir(juego);
+}
+
+void Imprimir(GameOfLife gameOfLife)
+{
+    Console.Clear(); 
+    int generacion = 0;
+    while(true)
     {
-        var tablero = juego.CopiaTablero();
+        var tablero = gameOfLife.ObtenerTablero();
         int _dimensionFilas = tablero.GetLength((0));
         int _dimensionColumnas = tablero.GetLength((1));
         
         
         for (int fila = 0; fila < _dimensionFilas; fila++)
         {
-            //Console.SetCursorPosition(fila, columna);
             for (int columna = 0; columna < _dimensionColumnas; columna++)
             {
                 Console.SetCursorPosition(columna * 2, fila); // x=columna, y=fila
-                Console.Write(juego.EstaViva(fila, columna) ? "🟢" : "⭕");
+                Console.Write(gameOfLife.EstaViva(fila, columna) ? "🟢" : "⚫");
             }
         }
-        juego.NextGeneration();
+        Console.SetCursorPosition(0, _dimensionFilas); // x=columna, y=fila
+        Console.WriteLine($"Generacion {generacion}");
+        gameOfLife.NextGeneration();
+        generacion++;
         Thread.Sleep(1000);
     }
-    
-    // while (true)
-    // {
-    //     var tablero = juego.CopiaTablero();
-    //     int _dimensionFilas = tablero.GetLength((0));
-    //     int _dimensionColumnas = tablero.GetLength((1));
-    //     for (int fila = 0; fila < _dimensionFilas; fila++)
-    //     {
-    //         for (int columna = 0; columna < _dimensionColumnas; columna++)
-    //         {
-    //             Console.SetCursorPosition(columna * 2, fila);
-    //             Console.Write(juego.EstaViva(fila, columna) ? "🟢" : "  "); // usa espacio doble en lugar de ⭕ para suavizar
-    //         }
-    //     }
-    //
-    //     juego.NextGeneration(); // o como se avance el estado
-    //     Thread.Sleep(1000); // ajusta entre 30–150ms según fluidez deseada
-    // }
 }
-
-void Glider()
-{
-    bool[,] board = new bool[10, 10]
-    {
-        { false, false, false, false, false, false, false, false, false, false },
-        { false, false, true,  false, false, false, false, true,  false, false },
-        { false, false, false, true,  false, false, true,  false, false, false },
-        { false, true,  true,  true,  false, false, true,  true,  true,  false },
-        { false, false, false, false, false, false, false, false, false, false },
-        { false, false, false, false, false, false, false, false, false, false },
-        { false, true,  true,  true,  false, false, true,  true,  true,  false },
-        { false, false, false, true,  false, false, true,  false, false, false },
-        { false, false, true,  false, false, false, false, true,  false, false },
-        { false, false, false, false, false, false, false, false, false, false }
-    };
-    
-    var juego = new GameOfLife(board);
-    var generaciones = 20;
-
-    foreach (int generacion in Enumerable.Range(0, generaciones))
-    {
-        Console.Clear();
-        juego.NextGeneration();
-        Console.WriteLine(juego.ImprimirTablero());
-        Thread.Sleep(700);
-    }
-}
-
 

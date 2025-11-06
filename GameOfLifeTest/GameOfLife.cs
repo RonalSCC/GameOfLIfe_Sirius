@@ -28,9 +28,7 @@ public class GameOfLife
         return false;
     }
 
-    private bool EstaEnRangoFilas(int fila) => fila >= 0 && fila < _dimensionFilas;
-
-    private bool EstaEnRangoColumnas(int columna) => (columna >= 0 && columna < _dimensionColumnas);
+    public bool[,] ObtenerTablero() => (bool[,])_tableroActual.Clone();
 
     public void NextGeneration()
     {
@@ -45,37 +43,11 @@ public class GameOfLife
                     RevivirCelula(fila, columna);
             }
         }
-
         SobreEscribirTablero();
-        //ImprimirTablero();
     }
-
-    public string ImprimirTablero()
-    {
-        string str = string.Empty;
-        
-        for (int fila = 0; fila < _dimensionFilas; fila++)
-        {
-           
-            for (int columna = 0; columna < _dimensionColumnas; columna++)
-            {
-                if (EstaViva(fila, columna))
-                    str += "🟢";
-                else
-                {
-                    str += "⭕";
-                }
-            }
-
-            str += "\n";
-        }
-        return str;
-    }
-
-    public bool[,] CopiaTablero() => (bool[,])_tableroActual.Clone();
-
-    private static bool DebeMorirEnSiguienteGeneracion(int cantidadVecinosVivos) =>
-        cantidadVecinosVivos is 0 or 1 or > 3;
+    private bool EstaEnRangoFilas(int fila) => fila >= 0 && fila < _dimensionFilas;
+    private bool EstaEnRangoColumnas(int columna) => (columna >= 0 && columna < _dimensionColumnas);
+    private bool DebeMorirEnSiguienteGeneracion(int cantidadVecinosVivos) => cantidadVecinosVivos is < 2  or > 3;
 
     private bool DebeVivirEnSiguienteGeneracion(int cantidadVecinosVivos, int fila, int columna)
     {
@@ -108,7 +80,6 @@ public class GameOfLife
     }
 
     private bool EstaVecinoVivoEnDiagonalInferiorIzquierda(int fila, int columna) => EstaViva(fila + 1, columna - 1);
-
     private bool EstaVecinoVivoEnDiagonalInferiorDerecha(int fila, int columna) => EstaViva(fila + 1, columna + 1);
     private bool EstaVecinoVivoaAbajo(int fila, int columna) => EstaViva(fila + 1, columna);
     private bool EstaVecinoVivoEnDerecha(int fila, int columna) => EstaViva(fila, columna + 1);
