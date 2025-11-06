@@ -45,7 +45,7 @@ public class GameOfLife
             {
                 int cantidadVecinosVivos = ContarVecinosVivos(fila, columna);
 
-                if (cantidadVecinosVivos < 2)
+                if (cantidadVecinosVivos is  0 or 1 or >3 )
                     MatarCelula(fila, columna);
                 else if ((cantidadVecinosVivos == 3))
                     RevivirCelula(fila, columna);
