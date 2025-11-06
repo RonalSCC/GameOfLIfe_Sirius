@@ -5,15 +5,17 @@ namespace GameOfLifeTest;
 
 public class GameOfLife
 {
-    private readonly bool[,] _board;
+    private bool[,] _tableroActual;
+    private bool[,] _tableroSiguienteGeneracion;
     private readonly int _dimensionFilas;
     private readonly int _dimensionColumnas;
 
-    public GameOfLife(bool[,] board)
+    public GameOfLife(bool[,] tableroActual)
     {
-        _board = board;
-        _dimensionFilas = _board.GetLength(0);
-        _dimensionColumnas = _board.GetLength(1);
+        _tableroActual = tableroActual;
+        _tableroSiguienteGeneracion = (bool[,])tableroActual.Clone();
+        _dimensionFilas = _tableroActual.GetLength(0);
+        _dimensionColumnas = _tableroActual.GetLength(1);
     }
 
     public bool TieneDimension(int fila, int columna)
@@ -24,7 +26,7 @@ public class GameOfLife
     public bool EstaViva(int fila, int columna)
     {
         if (EstaEnRangoFilas(fila) && EstaEnRangoColumnas(columna))
-            return _board[fila, columna];
+            return _tableroActual[fila, columna];
         return false;
     }
 
@@ -37,45 +39,46 @@ public class GameOfLife
 
     public void NextGeneration()
     {
-        if (TieneDimension(1, 1))
-            _board[0, 0] = false;
-        else
+        for (int columna = 0; columna < _dimensionColumnas; columna++)
+        {
+            if (ContarVecinosVivos(0, columna) is 0 or 1)
+            {
+                MatarCelula(0, columna);
+            }
+            else if ((ContarVecinosVivos(0, columna) == 3))
+            {
+                RevivirCelula(0, columna);
+            }
+        }
+
+        if (_dimensionFilas > 1)
         {
             if (ContarVecinosVivos(1, 0) == 0)
             {
                 MatarCelula(1, 0);
-                return;
+            }
+
+            if (ContarVecinosVivos(1, 0) == 3)
+            {
+                RevivirCelula(1, 0);
             }
 
             if (ContarVecinosVivos(1, 1) == 0)
             {
                 MatarCelula(1, 1);
-                return;
             }
 
             if (ContarVecinosVivos(1, 1) == 3)
             {
                 RevivirCelula(1, 1);
-                return;
             }
-            
-            if (ContarVecinosVivos(0, 1) == 0)
-            {
-                MatarCelula(0, 1);
-                return;
-            }
-
-            if (ContarVecinosVivos(0, 0) == 0)
-            {
-                MatarCelula(0, 0);
-                return;
-            }
-
-            RevivirCelula(0, 0);
-            RevivirCelula(0, 1);
-            RevivirCelula(1, 0);
-            RevivirCelula(1, 1);
         }
+        SobreEscribirTablero();
+    }
+
+    private void SobreEscribirTablero()
+    {
+        _tableroActual = (bool[,])_tableroSiguienteGeneracion.Clone();
     }
 
     private int ContarVecinosVivos(int fila, int columna)
@@ -94,6 +97,8 @@ public class GameOfLife
         if (EstaVecinoVivoaAbajo(fila, columna))
             cantidadVecinosVivos++;
         if (EstaVecinoVivoEnDiagonalInferiorDerecha(fila, columna))
+            cantidadVecinosVivos++;
+        if (EstaViva(fila + 1, columna - 1))
             cantidadVecinosVivos++;
 
         return cantidadVecinosVivos;
@@ -135,13 +140,13 @@ public class GameOfLife
         return EstaViva(fila, columna - 1);
     }
 
-    private bool RevivirCelula(int x, int y)
+    private void RevivirCelula(int x, int y)
     {
-        return _board[x, y] = true;
+        _tableroSiguienteGeneracion[x, y] = true;
     }
 
-    private bool MatarCelula(int x, int y)
+    private void MatarCelula(int x, int y)
     {
-        return _board[x, y] = false;
+        _tableroSiguienteGeneracion[x, y] = false;
     }
 }

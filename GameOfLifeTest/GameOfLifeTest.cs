@@ -130,14 +130,15 @@ public class UnitTest1
         juego.EstaViva(1, 1).Should().BeTrue();
     }
 
-    
+
     [Theory]
     [InlineData(0, 0)]
     [InlineData(0, 1)]
     [InlineData(1, 0)]
     [InlineData(1, 1)]
-    
-    public void Si_UnaCelulaVivaEstaEnUnTableroDe2X2EnCualquierPosicion_Debe_TenerTodasLasCelulasMuertasEnLaSiguienteGeneracion(int fila, int columna)
+    public void
+        Si_UnaCelulaVivaEstaEnUnTableroDe2X2EnCualquierPosicion_Debe_TenerTodasLasCelulasMuertasEnLaSiguienteGeneracion(
+            int fila, int columna)
     {
         var board = new[,]
         {
@@ -156,9 +157,9 @@ public class UnitTest1
     }
 
     [Fact]
-    public void Si_EnUnTableroDe3x3EnLaPosicion11LaCelulaEstaMuertaYTiene3CelulasVecinasVivasEnLasPosiciones12_21_22_Debe_EstarVivaEnSuSiguienteGeneracion()
+    public void
+        Si_EnUnTableroDe3x3EnLaPosicion11LaCelulaEstaMuertaYTiene3CelulasVecinasVivasEnLasPosiciones12_21_22_Debe_EstarVivaEnSuSiguienteGeneracion()
     {
-        
         var board = new[,]
         {
             { false, false, false },
@@ -170,7 +171,20 @@ public class UnitTest1
         juego.NextGeneration();
 
         juego.EstaViva(1, 1).Should().BeTrue();
-
     }
-    
+
+    [Fact]
+    public void Si_EnUnTableroDe1X3TodaslasCelulasEstanVivas_Debe_EnLaSiguienteGeneracionSobrevivirUnicamenteLaCelula01()
+    {
+        var board = new[,]
+        {
+            { true, true, true },
+        };
+        var juego = new GameOfLife(board);
+        juego.NextGeneration();
+
+        juego.EstaViva(0, 0).Should().BeFalse();
+        juego.EstaViva(0, 1).Should().BeTrue();
+        juego.EstaViva(0, 2).Should().BeFalse();
+    }
 }
