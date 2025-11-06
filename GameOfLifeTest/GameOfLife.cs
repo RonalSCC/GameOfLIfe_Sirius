@@ -39,50 +39,16 @@ public class GameOfLife
 
     public void NextGeneration()
     {
-        for (int columna = 0; columna < _dimensionColumnas; columna++)
-        {
-            if (ContarVecinosVivos(0, columna) is 0 or 1)
-            {
-                MatarCelula(0, columna);
-            }
-            else if ((ContarVecinosVivos(0, columna) == 3))
-            {
-                RevivirCelula(0, columna);
-            }
-        }
-
         for (int fila = 0; fila < _dimensionFilas; fila++)
         {
-            if (ContarVecinosVivos(fila, 0) is 0 or 1)
+            for (int columna = 0; columna < _dimensionColumnas; columna++)
             {
-                MatarCelula(fila, 0);
-            }
-            else if ((ContarVecinosVivos(fila, 0) == 3))
-            {
-                RevivirCelula(fila, 0);
-            }
-        }
+                int cantidadVecinosVivos = ContarVecinosVivos(fila, columna);
 
-        if (_dimensionFilas > 1 && _dimensionColumnas > 1)
-        {
-            if (ContarVecinosVivos(1, 0) == 0)
-            {
-                MatarCelula(1, 0);
-            }
-
-            if (ContarVecinosVivos(1, 0) == 3)
-            {
-                RevivirCelula(1, 0);
-            }
-
-            if (ContarVecinosVivos(1, 1) == 0)
-            {
-                MatarCelula(1, 1);
-            }
-
-            if (ContarVecinosVivos(1, 1) == 3)
-            {
-                RevivirCelula(1, 1);
+                if (cantidadVecinosVivos < 2)
+                    MatarCelula(fila, columna);
+                else if ((cantidadVecinosVivos == 3))
+                    RevivirCelula(fila, columna);
             }
         }
 

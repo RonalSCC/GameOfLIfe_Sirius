@@ -205,4 +205,28 @@ public class UnitTest1
         juego.EstaViva(1, 0).Should().BeTrue();
         juego.EstaViva(2, 0).Should().BeFalse();
     }
+
+    [Fact]
+    public void Si_EnUnTableroDe3X3ConTresCelulasVivasEnLasPosiciones11_12_22_Debe_EnLaSiguienteGeneracionRevivirLaCelulaEnPosicion_21()
+    {
+        var board = new[,]
+        {
+            { false, false, false },
+            { false, true, true },
+            { false, false, true }
+        };
+        var juego = new GameOfLife(board);
+        
+        juego.NextGeneration();
+
+        juego.EstaViva(0, 0).Should().BeFalse();
+        juego.EstaViva(0, 1).Should().BeFalse();
+        juego.EstaViva(0, 2).Should().BeFalse();
+        juego.EstaViva(1, 0).Should().BeFalse();
+        juego.EstaViva(1, 1).Should().BeTrue();
+        juego.EstaViva(1, 2).Should().BeTrue();
+        juego.EstaViva(2, 0).Should().BeFalse();
+        juego.EstaViva(2, 1).Should().BeTrue();
+        juego.EstaViva(2, 2).Should().BeTrue();
+    }
 }
