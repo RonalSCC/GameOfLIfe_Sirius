@@ -187,4 +187,22 @@ public class UnitTest1
         juego.EstaViva(0, 1).Should().BeTrue();
         juego.EstaViva(0, 2).Should().BeFalse();
     }
+
+    [Fact]
+    public void Si_EnUnTableroDe3X1TodasLasCelulasEstanVivas_Debe_EnLaSiguienteGeneracionSobrevivirUnicamenteLaCelula10()
+    {
+        var board = new[,]
+        {
+            {true},
+            {true},
+            {true},
+        };
+        
+        var juego = new GameOfLife(board);
+        juego.NextGeneration();
+
+        juego.EstaViva(0, 0).Should().BeFalse();
+        juego.EstaViva(1, 0).Should().BeTrue();
+        juego.EstaViva(2, 0).Should().BeFalse();
+    }
 }

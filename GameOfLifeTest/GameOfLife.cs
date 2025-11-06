@@ -51,7 +51,19 @@ public class GameOfLife
             }
         }
 
-        if (_dimensionFilas > 1)
+        for (int fila = 0; fila < _dimensionFilas; fila++)
+        {
+            if (ContarVecinosVivos(fila, 0) is 0 or 1)
+            {
+                MatarCelula(fila, 0);
+            }
+            else if ((ContarVecinosVivos(fila, 0) == 3))
+            {
+                RevivirCelula(fila, 0);
+            }
+        }
+
+        if (_dimensionFilas > 1 && _dimensionColumnas > 1)
         {
             if (ContarVecinosVivos(1, 0) == 0)
             {
@@ -73,6 +85,7 @@ public class GameOfLife
                 RevivirCelula(1, 1);
             }
         }
+
         SobreEscribirTablero();
     }
 
