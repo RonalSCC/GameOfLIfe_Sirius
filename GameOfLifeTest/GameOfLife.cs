@@ -6,7 +6,7 @@ namespace GameOfLifeTest;
 public class GameOfLife
 {
     private bool[,] _tableroActual;
-    private bool[,] _tableroSiguienteGeneracion;
+    private readonly bool[,] _tableroSiguienteGeneracion;
     private readonly int _dimensionFilas;
     private readonly int _dimensionColumnas;
 
@@ -73,11 +73,13 @@ public class GameOfLife
             cantidadVecinosVivos++;
         if (EstaVecinoVivoEnDiagonalInferiorDerecha(fila, columna))
             cantidadVecinosVivos++;
-        if (EstaViva(fila + 1, columna - 1))
+        if (EstaVecinoVivoEnDiagonalInferiorIzquierda(fila, columna))
             cantidadVecinosVivos++;
 
         return cantidadVecinosVivos;
     }
+
+    private bool EstaVecinoVivoEnDiagonalInferiorIzquierda(int fila, int columna) => EstaViva(fila + 1, columna - 1);
 
     private bool EstaVecinoVivoEnDiagonalInferiorDerecha(int fila, int columna) => EstaViva(fila + 1, columna + 1);
     private bool EstaVecinoVivoaAbajo(int fila, int columna) => EstaViva(fila + 1, columna);
